@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Элитная Аналитика | asandiga</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <section id="auth-screen" class="page-center">
+            <div class="auth-container animate-up">
+                <div class="brand">
+                    <span class="logo-icon">01</span>
+                    <h1>Доступ к Терминалу</h1>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="username" placeholder=" " required 
+                           onkeydown="if(event.key==='Enter') document.getElementById('password').focus()">
+                    <label>Идентификатор</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder=" " required 
+                           onkeydown="if(event.key==='Enter') handleLogin()">
+                    <label>Ключ Безопасности</label>
+                </div>
+                <button onclick="handleLogin()" class="btn-primary">Авторизоваться</button>
+                <p id="auth-error" class="error-text" style="color: #f85149; margin-top: 15px; text-align: center;"></p>
+            </div>
+        </section>
+
+        <section id="profile-screen" class="dashboard-layout" style="display:none">
+            <aside class="sidebar">
+                <div class="side-logo">01</div>
+                <nav class="menu">
+                    <div class="menu-item active" onclick="showTab('overview', this)">Обзор</div>
+                    <div class="menu-item" onclick="showTab('projects', this)">Проекты</div>
+                    <div class="menu-item" onclick="showTab('audits', this)">Аудиты</div>
+                </nav>
+                <button onclick="logout()" class="btn-logout">Выход из системы</button>
+            </aside>
+
+            <main class="main-content">
+                <header class="content-header">
+                    <div class="user-info">
+                        <div class="user-avatar" id="avatar">A</div>
+                        <div class="user-titles">
+                            <h2 id="full-name">asandiga</h2>
+                            <div class="status-row">
+                                <span class="status-badge gold">Уровень <span id="lvl-badge">29</span></span>
+                                <span class="status-badge blue" id="rank-name">Apprentice developer</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-stats">
+                        <div class="h-stat">
+                            <span class="h-label">Общий прогресс</span>
+                            <span class="h-value" id="total-xp-display">0 KB</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="view-overview" class="tab-pane">
+                    <div class="grid-container">
+                        <div class="card grid-wide chart-card">
+                            <div class="card-head">
+                                <h3>Аналитика роста XP</h3>
+                                <p class="card-sub">Динамическая кривая прогресса на основе завершенных проектов</p>
+                            </div>
+                            <div class="chart-wrapper">
+                                <svg id="xp-chart" viewBox="0 0 800 320" preserveAspectRatio="none"></svg>
+                                <div id="tooltip" class="custom-tooltip"></div>
+                            </div>
+                        </div>
+
+                        <div class="card audit-card">
+                            <h3>Целостность аудита</h3>
+                            <div class="donut-container">
+                                <div id="donut-box"></div>
+                                <div class="donut-data">
+                                    <span id="ratio-percent">0%</span>
+                                    <small>Надежность</small>
+                                </div>
+                            </div>
+                            <div class="audit-details">
+                                <div class="det-row">
+                                    <span>Сделано</span>
+                                    <strong id="up-val" class="text-green">0 MB</strong>
+                                </div>
+                                <div class="det-row">
+                                    <span>Получено</span>
+                                    <strong id="down-val" class="text-blue">0 MB</strong>
+                                </div>
+                                <div class="det-footer">
+                                    <span>Общий коэффициент</span>
+                                    <strong id="ratio-num">0.0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card grid-full skills-card">
+                            <h3>Техническая квалификация</h3>
+                            <div id="skills-container" class="skills-wrap"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-projects" class="tab-pane" style="display:none">
+                    <div class="card grid-full">
+                        <h3>История проектов</h3>
+                        <div id="projects-list" style="margin-top:20px;"></div>
+                    </div>
+                </div>
+
+                <div id="view-audits" class="tab-pane" style="display:none">
+                    <div class="card grid-full">
+                        <h3>Подробная статистика аудитов</h3>
+                        <div id="audits-list" style="margin-top:20px;"></div>
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+    <script src="graphql.js"></script>
+</body>
+</html>
